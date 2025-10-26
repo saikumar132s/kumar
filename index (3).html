@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Scoops Delight</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Scoops Delight 🍨</div>
+        <nav>
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <a href="index.html" class="btn-action">Logout</a>
+            <a href="cart.html" class="btn-action cart-btn">🛒 Cart (3)</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Your Shopping Cart & Checkout</h1>
+
+        <div class="cart-section">
+            <h2 style="color: var(--primary-color);">Review Your Order</h2>
+            <div class="cart-controls">
+                <label>
+                    <input type="checkbox" id="selectAllCheckbox" checked> Select All
+                </label>
+                <button id="removeSelectedBtn" class="remove-selected-btn">🗑️ Remove Selected Items</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                    <tr class="cart-row">
+                        <td><input type="checkbox" class="cart-item-check" checked></td>
+                        <td>Salted Caramel (Regular)</td>
+                        <td>1</td>
+                        <td>₹200</td>
+                        <td>₹200</td>
+                        <td><button class="remove-item-btn">Remove</button></td>
+                    </tr>
+                    <tr class="cart-row">
+                        <td><input type="checkbox" class="cart-item-check" checked></td>
+                        <td>Mango Sorbet (Small)</td>
+                        <td>2</td>
+                        <td>₹110</td>
+                        <td>₹220</td>
+                        <td><button class="remove-item-btn">Remove</button></td>
+                    </tr>
+                     <tr class="cart-row">
+                        <td><input type="checkbox" class="cart-item-check" checked></td>
+                        <td>Waffle Cone Pack</td>
+                        <td>1</td>
+                        <td>₹50</td>
+                        <td>₹50</td>
+                        <td><button class="remove-item-btn">Remove</button></td>
+                    </tr>
+                    <tr id="total-row">
+                        <td colspan="4" style="text-align: right; font-weight: bold;">Subtotal:</td>
+                        <td id="subtotal" style="font-weight: bold;">₹470</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="text-align: right;">Delivery Charge:</td>
+                        <td id="delivery-charge">₹50</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="checkout-container">
+            <section class="checkout-section shipping-details">
+                <h2 style="color: var(--primary-color);">1. Shipping Details</h2>
+                <form class="checkout-form">
+                    <div class="form-group-half">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="text" placeholder="Phone Number" required>
+                    </div>
+                    <input type="text" placeholder="Flat No., Building Name" required>
+                    <input type="text" placeholder="Street Address, Area" required>
+                    <div class="form-group-half">
+                        <input type="text" placeholder="City" required>
+                        <input type="text" placeholder="Pincode" required>
+                    </div>
+                    <textarea placeholder="Delivery Instructions (Optional)"></textarea>
+                </form>
+            </section>
+            
+            <section class="checkout-section payment-details">
+                <h2 style="color: var(--primary-color);">2. Payment Method</h2>
+                <form class="checkout-form">
+                    <div class="payment-options">
+                        <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery (COD)</label>
+                        <label><input type="radio" name="payment" value="card"> Credit/Debit Card</label>
+                        <label><input type="radio" name="payment" value="upi"> UPI/NetBanking</label>
+                    </div>
+                    
+                    <div class="final-summary">
+                        <h3>Order Summary</h3>
+                        <p>Subtotal: <span>₹470</span></p>
+                        <p>Delivery: <span>₹50</span></p>
+                        <p class="grand-total">Grand Total: <span>₹520</span></p>
+                    </div>
+
+                    <button type="submit" class="cta-button place-order-btn">Place Order Now</button>
+                </form>
+            </section>
+        </div>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Scoops Delight. All Rights Reserved. Crafted with love and sugar.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectAll = document.getElementById('selectAllCheckbox');
+            const removeSelectedBtn = document.getElementById('removeSelectedBtn');
+            const tableBody = document.getElementById('cartTableBody');
+            
+            const updateSelectAll = () => {
+                const checkboxes = tableBody.querySelectorAll('.cart-item-check');
+                const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+                selectAll.checked = allChecked;
+            };
+
+            tableBody.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-item-btn')) {
+                    e.target.closest('.cart-row').remove();
+                    updateSelectAll();
+                } else if (e.target.classList.contains('cart-item-check')) {
+                    updateSelectAll();
+                }
+            });
+
+            selectAll.addEventListener('change', () => {
+                const isChecked = selectAll.checked;
+                const checkboxes = tableBody.querySelectorAll('.cart-item-check');
+                checkboxes.forEach(cb => cb.checked = isChecked);
+            });
+
+            removeSelectedBtn.addEventListener('click', () => {
+                const checkboxes = tableBody.querySelectorAll('.cart-item-check');
+                checkboxes.forEach(cb => {
+                    if (cb.checked) {
+                        cb.closest('.cart-row').remove();
+                    }
+                });
+                selectAll.checked = false; 
+            });
+        });
+    </script>
+    
+</body>
+</html>
